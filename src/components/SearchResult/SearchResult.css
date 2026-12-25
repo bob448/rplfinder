@@ -1,9 +1,9 @@
 .rpl-search-result {
     .rpl-user-thumb {
-        width: 30px;
+        width: 100px;
     }
     .rpl-username {
-        margin: 0px 10px;
+        margin-right: 10px;
     }
     .rpl-join-server-button {
         width: 100px;

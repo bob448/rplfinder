@@ -10,6 +10,8 @@ Programs like this have been made before, which resulted in Roblox setting restr
 
 Because of this, the extension is not 100% accurate. When the search fails, the extension will display the chance of finding a player.
 
+**Warning: Because of the way this extension works (checking if the target user profile picture matches anybody else's in the game), it may find a player with the same profile picture, but it may not be your desired player.**
+
 **Note: this may conflict other roblox extensions that change the servers tab like RoPro**
 
 ## Usage:

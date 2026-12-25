@@ -41,7 +41,7 @@ export async function findPlayer(
             targetId: userId,
             size: "150x150",
             format: "webp",
-            type: "AvatarHeadShot",
+            type: "Avatar",
         },
     ]);
 
@@ -72,7 +72,7 @@ export async function findPlayer(
 
                 thumbnailBatchRequests[currentBatchRequest]!.push({
                     size: "150x150",
-                    type: "AvatarHeadshot",
+                    type: "Avatar",
                     format: "webp",
                     targetId: 0,
                     requestId: server.id,

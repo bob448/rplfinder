@@ -1,0 +1,26 @@
+.rpl-container {
+    height: 100%;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    font-family: monospace;
+
+    box-sizing: border-box;
+
+    border: 1px solid;
+    border-radius: 6px;
+
+    padding: 15px;
+    margin: 10px 0px;
+
+    .rpl-header {
+        & > hr {
+            width: 100%;
+
+            border: none;
+            border-top: 1px solid;
+            margin: 10px 0px;
+        }
+    }
+}

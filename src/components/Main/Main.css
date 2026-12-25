@@ -1,0 +1,17 @@
+.rpl-main {
+    .rpl-search-form {
+        justify-content: center space-evenly;
+
+        #rpl-username-input {
+            margin-right: 10px;
+        }
+        #rpl-submit-button {
+            width: 100px;
+        }
+    }
+    .rpl-form-hint {
+        margin-top: 5px;
+
+        color: var(--color-system-alert);
+    }
+}

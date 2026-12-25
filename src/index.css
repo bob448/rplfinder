@@ -1,0 +1,25 @@
+.rpl-flex {
+    width: 100%;
+
+    display: flex;
+}
+.rpl-flex.col {
+    flex-direction: column;
+}
+.rpl-flex.row {
+    flex-direction: row;
+}
+.rpl-flex.center {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.rpl-button {
+    transition: transform 200ms ease;
+}
+.rpl-button:hover {
+    transform: scale(1.1);
+}
+.rpl-button:active {
+    transform: scale(0.9);
+}

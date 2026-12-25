@@ -1,0 +1,13 @@
+.rpl-search-result {
+    .rpl-user-thumb {
+        width: 30px;
+    }
+    .rpl-username {
+        margin: 0px 10px;
+    }
+    .rpl-join-server-button {
+        width: 100px;
+    }
+
+    margin-top: 10px;
+}

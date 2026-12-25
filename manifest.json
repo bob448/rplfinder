@@ -1,0 +1,19 @@
+{
+    "$schema": "https://www.schemastore.org/chrome-manifest.json",
+    "manifest_version": 3,
+    "name": "rplfinder",
+    "version": "1.0.0",
+    "icons": {
+        "128": "./assets/icon.png",
+        "16": "./assets/icon.png"
+    },
+    "content_scripts": [
+        {
+            "js": ["./dist/bundled/index.js"],
+            "css": ["./dist/bundled/index.css"],
+            "matches": ["https://www.roblox.com/games/*"]
+        }
+    ],
+    "host_permissions": ["*://*.roblox.com/"],
+    "permissions": ["scripting", "cookies"]
+}

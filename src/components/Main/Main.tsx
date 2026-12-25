@@ -1,12 +1,9 @@
-import { useState, type ReactNode, type SubmitEvent } from "react";
+import { useEffect, useState, type ReactNode, type SubmitEvent } from "react";
 
 import "./Main.css";
-import {
-    findPlayer,
-    type FindPlayerResult,
-} from "../../roblox/api/wrappers.js";
 import { getPlaceId } from "../../roblox/placeId.js";
 import { SearchResult } from "../SearchResult/SearchResult.js";
+import { findPlayer, type FindPlayerResult } from "../../utils/findPlayer.js";
 
 const placeId = getPlaceId()!;
 
@@ -16,6 +13,7 @@ export function Main() {
     const [formError, setFormError] = useState<ReactNode | undefined>(
         undefined,
     );
+    const [loadProgress, setLoadProgress] = useState(0);
     const [searchResult, setSearchResult] = useState<
         FindPlayerResult | undefined
     >(undefined);
@@ -28,8 +26,9 @@ export function Main() {
 
         setFormLoading(true);
         setSearchResult(undefined);
+        setLoadProgress(0);
 
-        findPlayer(placeId, username)
+        findPlayer(placeId, username, setLoadProgress)
             .then((result) => {
                 if (typeof result == "number") {
                     // no player was found
@@ -97,9 +96,21 @@ export function Main() {
                     Search
                 </button>
             </form>
-            <p className="rpl-form-hint" hidden={formError === undefined}>
-                {formError}
-            </p>
+            {formError && (
+                <p className="rpl-form-hint" hidden={formError === undefined}>
+                    {formError}
+                </p>
+            )}
+            {formLoading && (
+                <div className="rpl-progress">
+                    <div
+                        style={{ width: `${loadProgress}%` }}
+                        hidden={!formLoading}
+                    >
+                        {loadProgress.toFixed(0)}%
+                    </div>
+                </div>
+            )}
             <SearchResult placeId={placeId} result={searchResult} />
         </div>
     );

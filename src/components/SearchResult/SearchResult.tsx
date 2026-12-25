@@ -1,5 +1,4 @@
-import type { FindPlayerResult } from "../../roblox/api/wrappers.js";
-
+import type { FindPlayerResult } from "../../utils/findPlayer.js";
 import "./SearchResult.css";
 
 export interface SearchResultArgs {

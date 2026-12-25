@@ -4,6 +4,7 @@ import "./Main.css";
 import { getPlaceId } from "../../roblox/placeId.js";
 import { SearchResult } from "../SearchResult/SearchResult.js";
 import { findPlayer, type FindPlayerResult } from "../../utils/findPlayer.js";
+import { robloxBlueButton } from "../../utils/css.js";
 
 const placeId = getPlaceId()!;
 
@@ -68,29 +69,7 @@ export function Main() {
                 <button
                     type="submit"
                     id="rpl-submit-button"
-                    className="foundation-web-button
-                        relative
-                        clip
-                        group/interactable
-                        focus-visible:outline-focus
-                        disabled:outline-none
-                        cursor-pointer
-                        relative
-                        clip
-                        flex
-                        items-center
-                        justify-center
-                        stroke-none
-                        padding-y-none
-                        select-none
-                        radius-medium
-                        text-label-medium
-                        height-1000
-                        padding-x-medium
-                        bg-action-emphasis
-                        content-action-emphasis
-                        width-full
-                        rpl-button"
+                    className={`rpl-button ${robloxBlueButton}`}
                     disabled={formLoading}
                 >
                     Search

@@ -1,3 +1,4 @@
+import { robloxBlueButton } from "../../utils/css.js";
 import type { FindPlayerResult } from "../../utils/findPlayer.js";
 import "./SearchResult.css";
 
@@ -23,30 +24,7 @@ export function SearchResult({ result, placeId }: SearchResultArgs) {
                     : ""}
             </p>
             <a
-                className="foundation-web-button
-                    relative
-                    clip
-                    group/interactable
-                    focus-visible:outline-focus
-                    disabled:outline-none
-                    cursor-pointer
-                    relative
-                    clip
-                    flex
-                    items-center
-                    justify-center
-                    stroke-none
-                    padding-y-none
-                    select-none
-                    radius-medium
-                    text-label-medium
-                    height-1000
-                    padding-x-medium
-                    bg-action-emphasis
-                    content-action-emphasis
-                    width-full
-                    rpl-button
-                    rpl-join-server-button"
+                className={`${robloxBlueButton} rpl-button rpl-join-server-button`}
                 href={`roblox://experiences/start?placeId=${placeId}&gameInstanceId=${result.playerServerId}`}
             >
                 Join

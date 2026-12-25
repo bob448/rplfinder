@@ -1,5 +1,5 @@
 import { robloxBlueButton } from "../../utils/css.js";
-import type { FindPlayerResult } from "../../utils/findPlayer.js";
+import type { FindPlayerResult } from "../../roblox/findPlayer.js";
 import "./SearchResult.css";
 
 export interface SearchResultArgs {

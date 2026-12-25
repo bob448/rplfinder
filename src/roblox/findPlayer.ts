@@ -1,13 +1,12 @@
-import type { RefObject } from "react";
 import type {
     ThumbnailBatchRequest,
     UserInfoResponseItem,
-} from "../roblox/api/schema.js";
+} from "internal-roblox-api/schema";
 import {
     getAllPlaceServers,
     getThumbnailBatch,
     getUserInfo,
-} from "../roblox/api/wrappers.js";
+} from "internal-roblox-api/wrappers";
 import { clamp } from "../utils/math.js";
 
 export interface FindPlayerResult {
@@ -53,6 +52,8 @@ export async function findPlayer(
     const placeServersGenerator = getAllPlaceServers(
         placeId,
         0,
+        true,
+        undefined,
         undefined,
         100,
     );

@@ -1,6 +1,6 @@
 .rpl-main {
     .rpl-search-form {
-        justify-content: center space-evenly;
+        justify-content: center;
 
         #rpl-username-input {
             margin-right: 10px;

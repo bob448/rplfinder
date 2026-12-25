@@ -4,7 +4,9 @@
     align-items: center;
     justify-content: flex-start;
 
-    font-family: monospace;
+    font-family:
+        var(--config-text-font), "Builder Sans", "Helvetica Neue", Helvetica,
+        Arial, "Lucida Grande", sans-serif;
 
     box-sizing: border-box;
 

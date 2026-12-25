@@ -10,9 +10,7 @@ Programs like this have been made before, which resulted in Roblox setting restr
 
 Because of this, the extension is not 100% accurate. When the search fails, the extension will display the chance of finding a player.
 
-![GIF demo](./assets/readme/rplfinder-demo2.gif)
-
-## [Video demo](./assets/readme/rplfinder-demo.mp4)
+**Note: this may conflict other roblox extensions that change the servers tab like RoPro**
 
 ## Usage:
 
@@ -20,6 +18,10 @@ Because of this, the extension is not 100% accurate. When the search fails, the 
 - Go to the 'servers' tab.
 - The RPlFinder ui should be the first thing in the servers list. (if it's not, make an issue)
 - Enter the target player's username and click 'Search'.
+
+![GIF demo](./assets/readme/rplfinder-demo2.gif)
+
+## [Video demo](./assets/readme/rplfinder-demo.mp4)
 
 ## Installing:
 

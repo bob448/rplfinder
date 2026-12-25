@@ -1,19 +1,16 @@
 import { StrictMode } from "react";
-import { getServersContainer } from "./roblox/getServersContainer.js";
 import { createRoot } from "react-dom/client";
-import { App } from "./App.js";
+import { App } from "../App.js";
 
-import "./index.css";
-
-getServersContainer().then((serversContainer) => {
+export function injectReactApp(element: HTMLElement) {
     const rootDiv = document.createElement("div");
     rootDiv.id = "rpl-root";
 
-    serversContainer.insertBefore(rootDiv, serversContainer.firstChild);
+    element.insertBefore(rootDiv, element.firstChild);
 
     createRoot(rootDiv).render(
         <StrictMode>
             <App />
         </StrictMode>,
     );
-});
+}

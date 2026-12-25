@@ -6,7 +6,7 @@
         "test": "echo \"Error: no test specified\" && exit 1",
         "build": "tsc -b",
         "bundle:options": "esbuild --bundle --loader:.css=css",
-        "bundle": "pnpm bundle:options ./src/index.tsx --outdir=./dist/bundled"
+        "bundle": "pnpm bundle:options ./src/index.ts --outdir=./dist/bundled"
     },
     "keywords": [],
     "author": "",

@@ -1,9 +1,9 @@
-import { useEffect, useState, type ReactNode, type SubmitEvent } from "react";
+import { useState, type ReactNode, type SubmitEvent } from "react";
 
 import "./Main.css";
 import { getPlaceId } from "../../roblox/placeId.js";
 import { SearchResult } from "../SearchResult/SearchResult.js";
-import { findPlayer, type FindPlayerResult } from "../../utils/findPlayer.js";
+import { findPlayer, type FindPlayerResult } from "../../roblox/findPlayer.js";
 import { robloxBlueButton } from "../../utils/css.js";
 
 const placeId = getPlaceId()!;

@@ -8,7 +8,7 @@ import {
     getThumbnailBatch,
     getUserInfo,
 } from "../roblox/api/wrappers.js";
-import { clamp } from "./math.js";
+import { clamp } from "../utils/math.js";
 
 export interface FindPlayerResult {
     userThumb: string;

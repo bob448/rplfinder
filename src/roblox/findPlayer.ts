@@ -8,7 +8,7 @@ import {
     getUserInfo,
 } from "internal-roblox-api/wrappers";
 import { clamp } from "../utils/math.js";
-import type { StateWrapper } from "../types/state.js";
+import type { StateWrapper } from "../types/State.js";
 
 export interface FindPlayerResult {
     userThumb: string;

@@ -1,0 +1,7 @@
+.rpl-progress-bars {
+    margin-top: 10px;
+
+    & > .rpl-prog-sep {
+        margin: 5px 0px;
+    }
+}

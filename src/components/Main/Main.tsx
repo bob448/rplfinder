@@ -9,8 +9,8 @@ import {
     type FindProgress,
 } from "../../roblox/findPlayer.js";
 import { robloxBlueButton } from "../../utils/css.js";
-import { ProgressBar } from "../ProgressBar/ProgressBar.js";
-import { stateWrapper } from "../../types/state.js";
+import { stateWrapper } from "../../types/State.js";
+import { ProgressBars } from "./ProgressBars/ProgressBars.js";
 
 const placeId = getPlaceId(location.href)!;
 
@@ -109,33 +109,7 @@ export function Main() {
                     {formError}
                 </p>
             )}
-            {formLoading && (
-                <div className="rpl-progress-bars">
-                    <ProgressBar
-                        enabled={progressBars.findProgress.enabledState.get()}
-                        value={progressBars.findProgress.state.get()}
-                        name={`comparing players.. (${progressBars.findProgress.numberState!.get()})`}
-                    />
-                    <div className="rpl-prog-sep" />
-                    <ProgressBar
-                        enabled={progressBars.listServerPageProgress.enabledState.get()}
-                        value={progressBars.listServerPageProgress.state.get()}
-                        name={`getting server pages.. (${progressBars.listServerPageProgress.numberState!.get()})`}
-                    />
-                    <div className="rpl-prog-sep" />
-                    <ProgressBar
-                        enabled={progressBars.listServerProgress.enabledState.get()}
-                        value={progressBars.listServerProgress.state.get()}
-                        name={`getting servers.. (${progressBars.listServerProgress.numberState!.get()})`}
-                    />
-                    <div className="rpl-prog-sep" />
-                    <ProgressBar
-                        enabled={progressBars.listTokenProgress.enabledState.get()}
-                        value={progressBars.listTokenProgress.state.get()}
-                        name={`getting players.. (${progressBars.listTokenProgress.numberState!.get()})`}
-                    />
-                </div>
-            )}
+            {formLoading && <ProgressBars progress={progressBars} />}
             <div className="rpl-result-container">
                 <SearchResult placeId={placeId} result={searchResult} />
             </div>

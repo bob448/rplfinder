@@ -1,7 +1,6 @@
 import { useState, type ReactNode, type SubmitEvent } from "react";
 
 import "./Main.css";
-import { getPlaceId } from "internal-roblox-api/link";
 import { SearchResult } from "../SearchResult/SearchResult.js";
 import {
     findPlayer,
@@ -12,7 +11,9 @@ import { robloxBlueButton } from "../../utils/css.js";
 import { stateWrapper } from "../../types/State.js";
 import { ProgressBars } from "./ProgressBars/ProgressBars.js";
 
-const placeId = getPlaceId(location.href)!;
+// Get the ID right after /games/, so numbers in the game's name are ignored
+const placeIdMatch = location.pathname.match(/\/games\/(\d+)/);
+const placeId = placeIdMatch ? Number(placeIdMatch[1]) : undefined;
 
 export function Main() {
     const [username, setUsername] = useState<string>("");
@@ -62,6 +63,12 @@ export function Main() {
         setFormError(undefined);
 
         if (username.length == 0) return;
+
+        // Can't search without a place ID
+        if (placeId === undefined) {
+            setFormError(<>Could not find the place ID in this page's URL.</>);
+            return;
+        }
 
         setFormLoading(true);
         setSearchResult(undefined);
@@ -120,7 +127,7 @@ export function Main() {
                 </p>
             )}
             {formLoading && <ProgressBars progress={progressBars} />}
-            {searchResult && (
+            {searchResult && placeId !== undefined && (
                 <div className="rpl-result-container">
                     <SearchResult placeId={placeId} result={searchResult} />
                 </div>

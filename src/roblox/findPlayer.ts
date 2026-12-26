@@ -2,11 +2,8 @@ import type {
     ThumbnailBatchRequest,
     UserInfoResponseItem,
 } from "internal-roblox-api/schema";
-import {
-    getAllPlaceServers,
-    getThumbnailBatch,
-    getUserInfo,
-} from "internal-roblox-api/wrappers";
+import { getThumbnailBatch, getUserInfo } from "internal-roblox-api/wrappers";
+import { getServerPages } from "./getServerPages.js";
 import { clamp } from "../utils/math.js";
 import type { StateWrapper } from "../types/State.js";
 
@@ -82,26 +79,12 @@ export async function findPlayer(
 
     let userPictureUrl: string = userThumbnailBatch.data[0].imageUrl;
 
-    const placeServersGenerator = getAllPlaceServers(
-        placeId,
-        0,
-        true,
-        undefined,
-        undefined,
-        100,
-        undefined,
-        {
-            delayMs: 100,
-            rateLimitDelay: 3000,
-        },
-    );
-
     const thumbnailBatchRequests: ThumbnailBatchRequest[] = [[]];
     let currentBatchRequest = 0;
 
     let chanceData: [number, number][] = [];
 
-    for await (const serverPage of placeServersGenerator) {
+    for await (const serverPage of getServerPages(placeId)) {
         for (let pageI = 0; pageI < serverPage.length; pageI++) {
             const server = serverPage[pageI]!;
 
@@ -144,6 +127,10 @@ export async function findPlayer(
             );
         }
     }
+
+    // Stop here if the game has no servers to search
+    if (chanceData.length === 0)
+        throw new Error("No public servers found for this game.");
 
     disableFindProgress(progress?.listServerProgress);
     disableFindProgress(progress?.listTokenProgress);

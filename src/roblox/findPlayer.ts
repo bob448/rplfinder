@@ -145,6 +145,11 @@ export async function findPlayer(
         }
     }
 
+    if (chanceData.length == 0) {
+        // no servers found
+        throw new Error("No servers found.");
+    }
+
     disableFindProgress(progress?.listServerProgress);
     disableFindProgress(progress?.listTokenProgress);
 

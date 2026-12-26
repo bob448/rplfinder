@@ -20,7 +20,6 @@ export function Main() {
     const [formError, setFormError] = useState<ReactNode | undefined>(
         undefined,
     );
-    const [loadProgress, setLoadProgress] = useState(0);
     const [searchResult, setSearchResult] = useState<
         FindPlayerResult | undefined
     >(undefined);
@@ -65,7 +64,6 @@ export function Main() {
 
         setFormLoading(true);
         setSearchResult(undefined);
-        setLoadProgress(0);
         resetProgressBars();
 
         findPlayer(placeId, username, progressBars)

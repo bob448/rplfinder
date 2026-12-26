@@ -16,12 +16,6 @@ export function ProgressBars({ progress }: ProgressBarsArgs) {
             />
             <div className="rpl-prog-sep" />
             <ProgressBar
-                enabled={progress.listServerPageProgress.enabledState.get()}
-                value={progress.listServerPageProgress.state.get()}
-                name={`getting server pages.. (${progress.listServerPageProgress.numberState!.get()})`}
-            />
-            <div className="rpl-prog-sep" />
-            <ProgressBar
                 enabled={progress.listServerProgress.enabledState.get()}
                 value={progress.listServerProgress.state.get()}
                 name={`getting servers.. (${progress.listServerProgress.numberState!.get()})`}

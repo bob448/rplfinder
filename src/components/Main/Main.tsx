@@ -36,11 +36,6 @@ export function Main() {
             enabledState: stateWrapper(useState(true)),
             numberState: stateWrapper(useState(0)),
         },
-        listServerPageProgress: {
-            state: stateWrapper(useState(0)),
-            enabledState: stateWrapper(useState(true)),
-            numberState: stateWrapper(useState(0)),
-        },
         listTokenProgress: {
             state: stateWrapper(useState(0)),
             enabledState: stateWrapper(useState(true)),
@@ -110,9 +105,11 @@ export function Main() {
                 </p>
             )}
             {formLoading && <ProgressBars progress={progressBars} />}
-            <div className="rpl-result-container">
-                <SearchResult placeId={placeId} result={searchResult} />
-            </div>
+            {searchResult && (
+                <div className="rpl-result-container">
+                    <SearchResult placeId={placeId} result={searchResult} />
+                </div>
+            )}
         </div>
     );
 }

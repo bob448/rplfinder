@@ -1,4 +1,4 @@
 allowBuilds:
     esbuild: true
 minimumReleaseAgeExclude:
-  - internal-roblox-api@1.0.3 || 1.0.4 || 1.0.7
+  - internal-roblox-api@1.0.3 || 1.0.4 || 1.0.7 || 1.0.8

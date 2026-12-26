@@ -1,15 +1,14 @@
 import { robloxBlueButton } from "../../utils/css.js";
 import type { FindPlayerResult } from "../../roblox/findPlayer.js";
 import "./SearchResult.css";
+import { getServerLaunchURI } from "internal-roblox-api/link";
 
 export interface SearchResultArgs {
-    result?: FindPlayerResult;
+    result: FindPlayerResult;
     placeId: number;
 }
 
 export function SearchResult({ result, placeId }: SearchResultArgs) {
-    if (!result) return <></>;
-
     return (
         <div className="rpl-flex row center rpl-search-result">
             <img
@@ -25,7 +24,7 @@ export function SearchResult({ result, placeId }: SearchResultArgs) {
             </p>
             <a
                 className={`${robloxBlueButton} rpl-button rpl-join-server-button`}
-                href={`roblox://experiences/start?placeId=${placeId}&gameInstanceId=${result.playerServerId}`}
+                href={getServerLaunchURI(placeId, result.playerServerId)}
             >
                 Join
             </a>

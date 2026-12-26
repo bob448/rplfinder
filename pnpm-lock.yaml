@@ -198,8 +198,8 @@ importers:
         specifier: 0.28.2
         version: 0.28.2
       internal-roblox-api:
-        specifier: 1.0.7
-        version: 1.0.7
+        specifier: 1.0.8
+        version: 1.0.8
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -513,8 +513,8 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  internal-roblox-api@1.0.7:
-    resolution: {integrity: sha512-PRZ0miznHdAhr4qAs0n8+Ous/EPKdAlbOrb3DUFl89oTneu0M+AicPfGOwtV3AI1bcpRaDxEEeXOJeZnU6MVAQ==}
+  internal-roblox-api@1.0.8:
+    resolution: {integrity: sha512-1otW5GMeJiFDVB5Ztc5gK6nH6KRPW26SnYaOFgj9F2ftnSkm86QO1wJHGzecrNI3bQ1ZgvcZklmRTaIMrkaoXQ==}
 
   react-dom@19.3.1:
     resolution: {integrity: sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==}
@@ -717,7 +717,7 @@ snapshots:
       '@esbuild/win32-ia32': 0.28.2
       '@esbuild/win32-x64': 0.28.2
 
-  internal-roblox-api@1.0.7: {}
+  internal-roblox-api@1.0.8: {}
 
   react-dom@19.3.1(react@19.3.1):
     dependencies:

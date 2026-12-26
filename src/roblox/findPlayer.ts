@@ -26,7 +26,6 @@ export interface FindProgressItem {
 export interface FindProgress {
     findProgress: FindProgressItem;
     listServerProgress: FindProgressItem;
-    listServerPageProgress: FindProgressItem;
     listTokenProgress: FindProgressItem;
 }
 
@@ -90,6 +89,11 @@ export async function findPlayer(
         undefined,
         undefined,
         100,
+        undefined,
+        {
+            delayMs: 100,
+            rateLimitDelay: 3000,
+        },
     );
 
     const thumbnailBatchRequests: ThumbnailBatchRequest[] = [[]];
@@ -97,10 +101,7 @@ export async function findPlayer(
 
     let chanceData: [number, number][] = [];
 
-    let serverPageI = 0;
     for await (const serverPage of placeServersGenerator) {
-        serverPageI++;
-
         for (let pageI = 0; pageI < serverPage.length; pageI++) {
             const server = serverPage[pageI]!;
 
@@ -142,17 +143,9 @@ export async function findPlayer(
                 pageI + 1,
             );
         }
-
-        setFindProgress(
-            progress?.listServerPageProgress,
-            ((serverPageI + 1) / serverPage.length) * 100,
-            undefined,
-            serverPageI + 1,
-        );
     }
 
     disableFindProgress(progress?.listServerProgress);
-    disableFindProgress(progress?.listServerPageProgress);
     disableFindProgress(progress?.listTokenProgress);
 
     enableFindProgress(progress?.findProgress);

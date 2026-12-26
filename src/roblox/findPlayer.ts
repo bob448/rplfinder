@@ -8,6 +8,7 @@ import {
     getUserInfo,
 } from "internal-roblox-api/wrappers";
 import { clamp } from "../utils/math.js";
+import type { StateWrapper } from "../types/state.js";
 
 export interface FindPlayerResult {
     userThumb: string;
@@ -16,10 +17,43 @@ export interface FindPlayerResult {
     findChance: number;
 }
 
+export interface FindProgressItem {
+    state: StateWrapper<number>;
+    enabledState: StateWrapper<boolean>;
+    numberState?: StateWrapper<number>;
+}
+
+export interface FindProgress {
+    findProgress: FindProgressItem;
+    listServerProgress: FindProgressItem;
+    listServerPageProgress: FindProgressItem;
+    listTokenProgress: FindProgressItem;
+}
+
+function setFindProgress(
+    progress?: FindProgressItem,
+    state?: number,
+    enabled?: boolean,
+    number?: number,
+) {
+    if (progress) {
+        if (state !== undefined) progress.state.set(state);
+        if (enabled !== undefined) progress.enabledState.set(enabled);
+        if (progress.numberState !== undefined && number !== undefined)
+            progress.numberState.set(number);
+    }
+}
+function disableFindProgress(progress?: FindProgressItem) {
+    setFindProgress(progress, undefined, false, undefined);
+}
+function enableFindProgress(progress?: FindProgressItem) {
+    setFindProgress(progress, undefined, true, undefined);
+}
+
 export async function findPlayer(
     placeId: number,
     username: string,
-    setProgress?: (value: number) => void,
+    progress?: FindProgress,
 ): Promise<FindPlayerResult | number> {
     const userInfo = (
         await getUserInfo({
@@ -63,9 +97,20 @@ export async function findPlayer(
 
     let chanceData: [number, number][] = [];
 
+    let serverPageI = 0;
     for await (const serverPage of placeServersGenerator) {
-        for (const server of serverPage) {
-            for (const token of server.playerTokens) {
+        serverPageI++;
+
+        for (let pageI = 0; pageI < serverPage.length; pageI++) {
+            const server = serverPage[pageI]!;
+
+            for (
+                let tokenI = 0;
+                tokenI < server.playerTokens.length;
+                tokenI++
+            ) {
+                const token = server.playerTokens[tokenI]!;
+
                 if (thumbnailBatchRequests[currentBatchRequest]!.length >= 70) {
                     currentBatchRequest++;
                     thumbnailBatchRequests[currentBatchRequest] = [];
@@ -79,11 +124,38 @@ export async function findPlayer(
                     requestId: server.id,
                     token,
                 });
+
+                setFindProgress(
+                    progress?.listTokenProgress,
+                    ((tokenI + 1) / server.playerTokens.length) * 100,
+                    undefined,
+                    tokenI + 1,
+                );
             }
 
             chanceData.push([server.playing, server.playerTokens.length]);
+
+            setFindProgress(
+                progress?.listServerProgress,
+                ((pageI + 1) / serverPage.length) * 100,
+                undefined,
+                pageI + 1,
+            );
         }
+
+        setFindProgress(
+            progress?.listServerPageProgress,
+            ((serverPageI + 1) / serverPage.length) * 100,
+            undefined,
+            serverPageI + 1,
+        );
     }
+
+    disableFindProgress(progress?.listServerProgress);
+    disableFindProgress(progress?.listServerPageProgress);
+    disableFindProgress(progress?.listTokenProgress);
+
+    enableFindProgress(progress?.findProgress);
 
     let findChances = chanceData.map(
         ([playing, numberOfTokens]) => numberOfTokens / playing,
@@ -103,9 +175,12 @@ export async function findPlayer(
 
         const thumbnailBatch = await getThumbnailBatch(thumbnailBatchRequest);
 
-        if (setProgress) {
-            setProgress((i / thumbnailBatchRequests.length) * 100);
-        }
+        setFindProgress(
+            progress?.findProgress,
+            ((i + 1) / thumbnailBatchRequests.length) * 100,
+            undefined,
+            i + 1,
+        );
 
         for (const thumbnail of thumbnailBatch.data) {
             if (thumbnail.imageUrl === userPictureUrl) {

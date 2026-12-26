@@ -14,34 +14,14 @@
 
         color: var(--color-system-alert);
     }
-    .rpl-progress {
-        display: block;
-
-        border: 1px solid;
-        border-radius: 10px;
-
+    .rpl-progress-bars {
         margin-top: 10px;
 
-        width: 200px;
-        height: 20px;
-
-        & > div {
-            display: flex;
-
-            align-items: center;
-            justify-content: center;
-
-            background-color: cornflowerblue;
-            color: white;
-
-            text-align: center;
-
-            border-radius: 10px;
-
-            height: 100%;
-
-            text-overflow: clip;
-            overflow: hidden;
+        & > .rpl-prog-sep {
+            margin: 5px 0px;
         }
+    }
+    .rpl-result-container {
+        margin-top: 10px;
     }
 }

@@ -1,0 +1,48 @@
+.rpl-progress-container {
+    display: flex;
+
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    width: 100%;
+    height: 20px;
+
+    .rpl-progress {
+        display: inline-block;
+
+        box-sizing: border-box;
+
+        border: 1px solid;
+        border-radius: 10px;
+
+        width: 200px;
+        height: 100%;
+
+        & > div {
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background-color: cornflowerblue;
+            color: white;
+
+            text-align: center;
+
+            border-radius: 10px;
+
+            height: 100%;
+
+            text-overflow: clip;
+            overflow: hidden;
+        }
+    }
+
+    & > .rpl-prog-name {
+        margin-left: 5px;
+    }
+}

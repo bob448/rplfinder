@@ -3,8 +3,14 @@ import { useState, type ReactNode, type SubmitEvent } from "react";
 import "./Main.css";
 import { getPlaceId } from "internal-roblox-api/link";
 import { SearchResult } from "../SearchResult/SearchResult.js";
-import { findPlayer, type FindPlayerResult } from "../../roblox/findPlayer.js";
+import {
+    findPlayer,
+    type FindPlayerResult,
+    type FindProgress,
+} from "../../roblox/findPlayer.js";
 import { robloxBlueButton } from "../../utils/css.js";
+import { ProgressBar } from "../ProgressBar/ProgressBar.js";
+import { stateWrapper } from "../../types/state.js";
 
 const placeId = getPlaceId(location.href)!;
 
@@ -19,6 +25,29 @@ export function Main() {
         FindPlayerResult | undefined
     >(undefined);
 
+    const progressBars: FindProgress = {
+        findProgress: {
+            state: stateWrapper(useState(0)),
+            enabledState: stateWrapper(useState(false)),
+            numberState: stateWrapper(useState(0)),
+        },
+        listServerProgress: {
+            state: stateWrapper(useState(0)),
+            enabledState: stateWrapper(useState(true)),
+            numberState: stateWrapper(useState(0)),
+        },
+        listServerPageProgress: {
+            state: stateWrapper(useState(0)),
+            enabledState: stateWrapper(useState(true)),
+            numberState: stateWrapper(useState(0)),
+        },
+        listTokenProgress: {
+            state: stateWrapper(useState(0)),
+            enabledState: stateWrapper(useState(true)),
+            numberState: stateWrapper(useState(0)),
+        },
+    };
+
     function onFormSubmit(ev: SubmitEvent) {
         ev.preventDefault();
         setFormError(undefined);
@@ -29,7 +58,7 @@ export function Main() {
         setSearchResult(undefined);
         setLoadProgress(0);
 
-        findPlayer(placeId, username, setLoadProgress)
+        findPlayer(placeId, username, progressBars)
             .then((result) => {
                 if (typeof result == "number") {
                     // no player was found
@@ -81,16 +110,35 @@ export function Main() {
                 </p>
             )}
             {formLoading && (
-                <div className="rpl-progress">
-                    <div
-                        style={{ width: `${loadProgress}%` }}
-                        hidden={!formLoading}
-                    >
-                        {loadProgress.toFixed(0)}%
-                    </div>
+                <div className="rpl-progress-bars">
+                    <ProgressBar
+                        enabled={progressBars.findProgress.enabledState.get()}
+                        value={progressBars.findProgress.state.get()}
+                        name={`comparing players.. (${progressBars.findProgress.numberState!.get()})`}
+                    />
+                    <div className="rpl-prog-sep" />
+                    <ProgressBar
+                        enabled={progressBars.listServerPageProgress.enabledState.get()}
+                        value={progressBars.listServerPageProgress.state.get()}
+                        name={`getting server pages.. (${progressBars.listServerPageProgress.numberState!.get()})`}
+                    />
+                    <div className="rpl-prog-sep" />
+                    <ProgressBar
+                        enabled={progressBars.listServerProgress.enabledState.get()}
+                        value={progressBars.listServerProgress.state.get()}
+                        name={`getting servers.. (${progressBars.listServerProgress.numberState!.get()})`}
+                    />
+                    <div className="rpl-prog-sep" />
+                    <ProgressBar
+                        enabled={progressBars.listTokenProgress.enabledState.get()}
+                        value={progressBars.listTokenProgress.state.get()}
+                        name={`getting players.. (${progressBars.listTokenProgress.numberState!.get()})`}
+                    />
                 </div>
             )}
-            <SearchResult placeId={placeId} result={searchResult} />
+            <div className="rpl-result-container">
+                <SearchResult placeId={placeId} result={searchResult} />
+            </div>
         </div>
     );
 }

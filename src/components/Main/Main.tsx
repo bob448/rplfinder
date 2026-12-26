@@ -43,6 +43,20 @@ export function Main() {
         },
     };
 
+    function resetProgressBars() {
+        progressBars.findProgress.enabledState.set(false);
+        progressBars.findProgress.numberState!.set(0);
+        progressBars.findProgress.state.set(0);
+
+        progressBars.listServerProgress.enabledState.set(true);
+        progressBars.listServerProgress.numberState!.set(0);
+        progressBars.listServerProgress.state.set(0);
+
+        progressBars.listTokenProgress.enabledState.set(true);
+        progressBars.listTokenProgress.numberState!.set(0);
+        progressBars.listTokenProgress.state.set(0);
+    }
+
     function onFormSubmit(ev: SubmitEvent) {
         ev.preventDefault();
         setFormError(undefined);
@@ -52,6 +66,7 @@ export function Main() {
         setFormLoading(true);
         setSearchResult(undefined);
         setLoadProgress(0);
+        resetProgressBars();
 
         findPlayer(placeId, username, progressBars)
             .then((result) => {

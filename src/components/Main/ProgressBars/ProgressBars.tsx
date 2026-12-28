@@ -12,19 +12,19 @@ export function ProgressBars({ progress }: ProgressBarsArgs) {
             <ProgressBar
                 enabled={progress.findProgress.enabledState.get()}
                 value={progress.findProgress.state.get()}
-                name={`comparing players.. (${progress.findProgress.numberState!.get()})`}
+                name={`comparing players.. (${progress.findProgress.numberState.get()})`}
             />
             <div className="rpl-prog-sep" />
             <ProgressBar
                 enabled={progress.listServerProgress.enabledState.get()}
                 value={progress.listServerProgress.state.get()}
-                name={`getting servers.. (${progress.listServerProgress.numberState!.get()})`}
+                name={`getting servers.. (${progress.listServerProgress.numberState.get()})`}
             />
             <div className="rpl-prog-sep" />
             <ProgressBar
                 enabled={progress.listTokenProgress.enabledState.get()}
                 value={progress.listTokenProgress.state.get()}
-                name={`getting players.. (${progress.listTokenProgress.numberState!.get()})`}
+                name={`getting players.. (${progress.listTokenProgress.numberState.get()})`}
             />
         </div>
     );

@@ -44,15 +44,15 @@ export function Main() {
 
     function resetProgressBars() {
         progressBars.findProgress.enabledState.set(false);
-        progressBars.findProgress.numberState!.set(0);
+        progressBars.findProgress.numberState.set(0);
         progressBars.findProgress.state.set(0);
 
         progressBars.listServerProgress.enabledState.set(true);
-        progressBars.listServerProgress.numberState!.set(0);
+        progressBars.listServerProgress.numberState.set(0);
         progressBars.listServerProgress.state.set(0);
 
         progressBars.listTokenProgress.enabledState.set(true);
-        progressBars.listTokenProgress.numberState!.set(0);
+        progressBars.listTokenProgress.numberState.set(0);
         progressBars.listTokenProgress.state.set(0);
     }
 
@@ -113,7 +113,7 @@ export function Main() {
                 </button>
             </form>
             {formError && (
-                <p className="rpl-form-hint" hidden={formError === undefined}>
+                <p className="rpl-form-hint">
                     {formError}
                 </p>
             )}

@@ -20,7 +20,7 @@ export interface FindPlayerResult {
 export interface FindProgressItem {
     state: StateWrapper<number>;
     enabledState: StateWrapper<boolean>;
-    numberState?: StateWrapper<number>;
+    numberState: StateWrapper<number>;
 }
 
 export interface FindProgress {
@@ -38,7 +38,7 @@ function setFindProgress(
     if (progress) {
         if (state !== undefined) progress.state.set(state);
         if (enabled !== undefined) progress.enabledState.set(enabled);
-        if (progress.numberState !== undefined && number !== undefined)
+        if (number !== undefined)
             progress.numberState.set(number);
     }
 }

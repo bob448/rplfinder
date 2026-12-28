@@ -1,5 +1,6 @@
 import type {
     ThumbnailBatchRequest,
+    ThumbnailBatchResponse,
     UserInfoResponseItem,
 } from "internal-roblox-api/schema";
 import {
@@ -38,8 +39,7 @@ function setFindProgress(
     if (progress) {
         if (state !== undefined) progress.state.set(state);
         if (enabled !== undefined) progress.enabledState.set(enabled);
-        if (number !== undefined)
-            progress.numberState.set(number);
+        if (number !== undefined) progress.numberState.set(number);
     }
 }
 function disableFindProgress(progress?: FindProgressItem) {
@@ -190,12 +190,30 @@ export async function findPlayer(
         if (playerServerId) break;
     }
 
-    return playerServerId !== undefined
-        ? {
-              playerServerId,
-              userThumb: userPictureUrl,
-              userInfo,
-              findChance: findChanceAvg,
-          }
-        : findChanceAvg;
+    if (playerServerId === undefined) return findChanceAvg;
+
+    let userHeadshotUrl: string | undefined;
+
+    try {
+        const userHeadshot = await getThumbnailBatch([
+            {
+                size: "150x150",
+                format: "webp",
+                includeBackground: true,
+                includeProfileFrame: true,
+                isCircular: true,
+                targetId: userId,
+                type: "AvatarHeadShot",
+            },
+        ]);
+
+        userHeadshotUrl = userHeadshot.data[0]?.imageUrl;
+    } catch {}
+
+    return {
+        playerServerId,
+        userThumb: userHeadshotUrl || userPictureUrl,
+        userInfo,
+        findChance: findChanceAvg,
+    };
 }

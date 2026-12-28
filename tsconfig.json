@@ -8,6 +8,7 @@
         // Environment Settings
         // See also https://aka.ms/tsconfig/module
         "module": "esnext",
+        "moduleResolution": "bundler",
         "target": "esnext",
         "types": ["./src/index.d.ts", "chrome-types"],
         "lib": ["dom", "esnext"],
@@ -40,7 +41,7 @@
         "isolatedModules": true,
         "noUncheckedSideEffectImports": true,
         "moduleDetection": "force",
-        "skipLibCheck": true
+        "skipLibCheck": true,
     },
-    "include": ["src/**/*"]
+    "include": ["src/**/*"],
 }

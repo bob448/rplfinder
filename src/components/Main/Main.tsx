@@ -112,11 +112,7 @@ export function Main() {
                     Search
                 </button>
             </form>
-            {formError && (
-                <p className="rpl-form-hint">
-                    {formError}
-                </p>
-            )}
+            {formError && <p className="rpl-form-hint">{formError}</p>}
             {formLoading && <ProgressBars progress={progressBars} />}
             {searchResult && (
                 <div className="rpl-result-container">
